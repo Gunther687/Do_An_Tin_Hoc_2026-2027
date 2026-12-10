@@ -15,3 +15,12 @@
 13. Them giao dich -> Dynamic Array tang so phan tu va in duoc lich su.
 
 Ghi chu: Linked List phieu muon va Dynamic Array lich su la demo trong bo nho; file persistence o moc tuan 5 bat buoc voi sach va doc gia.
+
+14. Muon mot sach con ton kho -> tao phieu, so luong con lai giam 1.
+15. Muon voi ISBN khong ton tai / CMND khong ton tai / ma phieu trung -> bi tu choi.
+16. Muon sach da het -> bi tu choi.
+17. Doc gia da muon 3 cuon dang hoat dong -> khong duoc muon cuon thu 4.
+18. Tra phieu hop le -> cap nhat Da tra, so luong sach tang 1.
+19. Tra sau han -> tien phat bang so ngay tre * 5.000 VND.
+20. Top 10 sach/doc gia -> dem so phieu muon theo ISBN/CMND va sap xep giam dan.
+21. BFS/DFS -> chi goi y cac sach cung the loai voi ISBN goc.

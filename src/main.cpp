@@ -2,6 +2,10 @@
 #include "BangBamDocGia.h"
 #include "LichSuMuonTra.h"
 #include "QuanLyTapTin.h"
+#include "DoThiSach.h"
+#include <algorithm>
+#include <map>
+#include <cstdio>
 #include <iostream>
 #include <iomanip>
 #include <sstream>
@@ -52,6 +56,48 @@ static int number(const std::string& prompt)
         }
 
         std::cout << "Vui long nhap so nguyen hop le.\n";
+    }
+}
+
+
+static bool parseDate(const std::string& value, std::time_t& result)
+{
+    int y, m, d; char extra;
+    if (std::sscanf(value.c_str(), "%d-%d-%d%c", &y, &m, &d, &extra) != 3) return false;
+    std::tm t = {};
+    t.tm_year = y - 1900; t.tm_mon = m - 1; t.tm_mday = d; t.tm_hour = 12;
+    result = std::mktime(&t);
+    std::tm* check = std::localtime(&result);
+    return check && check->tm_year == y - 1900 && check->tm_mon == m - 1 && check->tm_mday == d;
+}
+static std::string todayDate()
+{
+    std::time_t now = std::time(NULL); char b[16];
+    std::strftime(b, sizeof(b), "%Y-%m-%d", std::localtime(&now)); return b;
+}
+static int overdueDays(const std::string& dueDate, const std::string& endDate)
+{
+    std::time_t due, end;
+    if (!parseDate(dueDate, due) || !parseDate(endDate, end)) return 0;
+    double seconds = std::difftime(end, due);
+    return seconds > 0 ? static_cast<int>(seconds / 86400.0) : 0;
+}
+static void showTop10(const std::map<std::string, int>& counts,
+                      const std::map<std::string, std::string>& names,
+                      const std::string& label)
+{
+    std::vector<std::pair<std::string, int> > rows(counts.begin(), counts.end());
+    std::sort(rows.begin(), rows.end(),
+        [](const std::pair<std::string, int>& a, const std::pair<std::string, int>& b) {
+            return a.second != b.second ? a.second > b.second : a.first < b.first;
+        });
+    std::cout << "\n" << label << "\n";
+    if (rows.empty()) { std::cout << "Chua co du lieu.\n"; return; }
+    for (std::size_t i = 0; i < rows.size() && i < 10; ++i) {
+        std::map<std::string, std::string>::const_iterator it = names.find(rows[i].first);
+        std::cout << i + 1 << ". " << rows[i].first;
+        if (it != names.end()) std::cout << " - " << it->second;
+        std::cout << ": " << rows[i].second << " luot\n";
     }
 }
 
@@ -114,6 +160,12 @@ int main()
             << " doc gia.\n";
     }
 
+    std::vector<Loan> loadedLoans;
+    if (loadLoansBinary(loadedLoans, "data/loans.dat"))
+    {
+        loans.load(loadedLoans);
+    }
+
     bool running = true;
 
     // Vong lap menu chinh
@@ -126,6 +178,7 @@ int main()
         std::cout << "4. Lich su giao dich (Dynamic Array)\n";
         std::cout << "5. Luu file \n";
         std::cout << "6. So sanh Hash va tim tuan tu\n";
+        std::cout << "7. Thong ke va goi y sach\n";
         std::cout << "0. Luu va thoat\n";
 
         int c = number("Chon: ");
@@ -349,71 +402,80 @@ int main()
         }
 
         // =====================================
-        // 3. QUAN LY PHIEU MUON
+        // 3. MUON - TRA SACH (TUAN 6)
         // =====================================
         else if (c == 3)
         {
-            std::cout << "\n--- QUAN LY PHIEU MUON ---\n";
-            std::cout << "1. Lap phieu muon (demo)\n";
-            std::cout << "2. Danh sach phieu muon\n";
-            std::cout << "3. Danh dau da tra\n";
-
+            std::cout << "\n--- MUON - TRA SACH ---\n";
+            std::cout << "1. Lap phieu muon\n2. Tra sach va tinh tien phat\n3. Danh sach phieu muon\n";
             int x = number("Chon: ");
-
-            // Lap phieu muon
             if (x == 1)
             {
                 Loan l;
-
                 l.loanId = input("Ma phieu: ");
-                l.readerCmnd = input("CMND: ");
-                l.isbn = input("ISBN: ");
-                l.borrowDate = nowText();
+                l.readerCmnd = input("CMND doc gia: ");
+                l.isbn = input("ISBN sach: ");
                 l.dueDate = input("Han tra (YYYY-MM-DD): ");
-
-                if (l.loanId.empty() ||
-                    !readers.find(l.readerCmnd) ||
-                    !books.find(l.isbn))
-                {
-                    std::cout << "Ma phieu rong hoac sach/doc gia khong ton tai.\n";
-                }
-                else
-                {
-                    loans.pushBack(l);
-
-                    std::cout << "Da tao phieu demo.\n";
-                    std::cout << "(Chua tru so luong; chuc nang muon-tra day du thuoc tuan 6)\n";
+                l.borrowDate = todayDate();
+                std::time_t due, today;
+                const Book* book = books.find(l.isbn);
+                if (l.loanId.empty() || loans.contains(l.loanId) ||
+                    readers.find(l.readerCmnd) == NULL || book == NULL ||
+                    !parseDate(l.dueDate, due) || !parseDate(todayDate(), today) || due < today)
+                    std::cout << "Thong tin khong hop le, ma phieu trung, sach/doc gia khong ton tai hoac han tra khong hop le.\n";
+                else if (book->quantity <= 0) std::cout << "Sach da duoc muon het.\n";
+                else {
+                    int active = 0; bool hasOverdue = false;
+                    std::vector<Loan> current = loans.all();
+                    for (std::size_t i = 0; i < current.size(); ++i)
+                        if (current[i].readerCmnd == l.readerCmnd && !current[i].returned) {
+                            ++active;
+                            if (overdueDays(current[i].dueDate, todayDate()) > 0) hasOverdue = true;
+                        }
+                    if (active >= 3) std::cout << "Doc gia da dat gioi han 3 cuon dang muon.\n";
+                    else if (hasOverdue) std::cout << "Doc gia con phieu qua han, khong the muon them.\n";
+                    else {
+                        Book updated = *book; --updated.quantity;
+                        books.erase(updated.isbn); books.insert(updated);
+                        loans.pushBack(l);
+                        Transaction t;
+                        t.transactionId = "MUON_" + l.loanId; t.type = "MUON_SACH";
+                        t.dateTime = nowText(); t.readerCmnd = l.readerCmnd; t.isbn = l.isbn;
+                        t.note = "Muon sach, han tra " + l.dueDate; history.add(t);
+                        std::cout << "Lap phieu muon thanh cong.\n";
+                    }
                 }
             }
-
-            // Hien thi danh sach phieu muon
             else if (x == 2)
             {
-                loans.print();
-            }
-
-            // Cap nhat trang thai da tra
-            else if (x == 3)
-            {
-                std::string id = input("Ma phieu: ");
-
-                if (loans.markReturned(id))
-                {
-                    std::cout << "Da cap nhat trang thai.\n";
+                std::string id = input("Ma phieu muon: ");
+                Loan* loan = loans.find(id);
+                if (loan == NULL) std::cout << "Khong tim thay phieu.\n";
+                else if (loan->returned) std::cout << "Phieu nay da duoc tra truoc do.\n";
+                else {
+                    loan->returnDate = todayDate();
+                    int days = overdueDays(loan->dueDate, loan->returnDate);
+                    loan->fineAmount = static_cast<long long>(days) * 5000;
+                    loan->returned = true;
+                    const Book* book = books.find(loan->isbn);
+                    if (book != NULL) {
+                        Book updated = *book; ++updated.quantity;
+                        books.erase(updated.isbn); books.insert(updated);
+                    }
+                    Transaction t;
+                    t.transactionId = "TRA_" + loan->loanId; t.type = "TRA_SACH";
+                    t.dateTime = nowText(); t.readerCmnd = loan->readerCmnd; t.isbn = loan->isbn;
+                    t.note = "Tra sach; tre " + std::to_string(days) +
+                        " ngay; tien phat " + std::to_string(loan->fineAmount) + " VND";
+                    history.add(t);
+                    std::cout << "Tra sach thanh cong. So ngay tre: " << days
+                              << "; tien phat: " << loan->fineAmount << " VND.\n";
                 }
-                else
-                {
-                    std::cout << "Khong tim thay phieu dang muon.\n";
-                }
             }
-            else
-            {
-                std::cout << "Lua chon khong hop le.\n";
-            }
+            else if (x == 3) loans.print();
+            else std::cout << "Lua chon khong hop le.\n";
         }
 
-        // =====================================
-        // 4. XEM LICH SU GIAO DICH
         // =====================================
         else if (c == 4)
         {
@@ -434,8 +496,9 @@ int main()
                 readers.all(),
                 "data/readers.txt"
             );
+            bool d = saveLoansBinary(loans.all(), "data/loans.txt");
 
-            if (a && b)
+            if (a && b && d)
             {
                 std::cout << "Luu file thanh cong.\n";
             }
@@ -480,6 +543,46 @@ int main()
         }
 
         // =====================================
+        // 7. DO THI, BFS/DFS VA THONG KE (TUAN 7)
+        // =====================================
+        else if (c == 7)
+        {
+            std::cout << "\n--- GOI Y VA THONG KE ---\n";
+            std::cout << "1. Goi y sach cung the loai (BFS)\n2. Goi y sach cung the loai (DFS)\n";
+            std::cout << "3. Top 10 sach duoc muon nhieu nhat\n4. Top 10 doc gia muon nhieu nhat\n";
+            int x = number("Chon: ");
+            std::vector<Loan> allLoans = loans.all();
+            if (x == 1 || x == 2) {
+                std::string isbn = input("Nhap ISBN sach goc: ");
+                if (books.find(isbn) == NULL) std::cout << "Khong tim thay sach.\n";
+                else {
+                    BookGraph graph; graph.build(books.all());
+                    std::vector<Book> suggestions = x == 1 ? graph.bfs(isbn) : graph.dfs(isbn);
+                    std::cout << "Sach goi y cung the loai:\n";
+                    if (suggestions.empty()) std::cout << "Khong co sach phu hop.\n";
+                    for (std::size_t i = 0; i < suggestions.size(); ++i) showBook(suggestions[i]);
+                }
+            }
+            else if (x == 3) {
+                std::map<std::string, int> counts;
+                std::map<std::string, std::string> names;
+                std::vector<Book> allBooks = books.all();
+                for (std::size_t i = 0; i < allBooks.size(); ++i) names[allBooks[i].isbn] = allBooks[i].title;
+                for (std::size_t i = 0; i < allLoans.size(); ++i) ++counts[allLoans[i].isbn];
+                showTop10(counts, names, "TOP 10 SACH DUOC MUON NHIEU NHAT");
+            }
+            else if (x == 4) {
+                std::map<std::string, int> counts;
+                std::map<std::string, std::string> names;
+                std::vector<Reader> allReaders = readers.all();
+                for (std::size_t i = 0; i < allReaders.size(); ++i) names[allReaders[i].cmnd] = allReaders[i].fullName;
+                for (std::size_t i = 0; i < allLoans.size(); ++i) ++counts[allLoans[i].readerCmnd];
+                showTop10(counts, names, "TOP 10 DOC GIA MUON NHIEU NHAT");
+            }
+            else std::cout << "Lua chon khong hop le.\n";
+        }
+
+        // =====================================
         // 0. LUU DU LIEU VA THOAT CHUONG TRINH
         // =====================================
         else if (c == 0)
@@ -493,8 +596,9 @@ int main()
                 readers.all(),
                 "data/readers.txt"
             );
+            bool d = saveLoansBinary(loans.all(), "data/loans.dat");
 
-            if (a && b)
+            if (a && b && d)
             {
                 std::cout << "Da luu du lieu.\n";
             }

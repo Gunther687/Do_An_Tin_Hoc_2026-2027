@@ -14,9 +14,10 @@ struct Reader {
 };
 
 struct Loan {
-    std::string loanId, readerCmnd, isbn, borrowDate, dueDate;
+    std::string loanId, readerCmnd, isbn, borrowDate, dueDate, returnDate;
     bool returned;
-    Loan() : returned(false) {}
+    long long fineAmount;
+    Loan() : returned(false), fineAmount(0) {}
 };
 
 struct Transaction {

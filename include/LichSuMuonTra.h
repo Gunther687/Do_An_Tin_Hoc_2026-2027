@@ -2,6 +2,7 @@
 #define LICH_SU_MUON_TRA_H
 #include "MoHinhDuLieu.h"
 #include <cstddef>
+#include <vector>
 
 class LoanList {
     struct Node { Loan value; Node* next; explicit Node(const Loan& l):value(l),next(NULL){} };
@@ -11,6 +12,11 @@ public:
     ~LoanList(){clear();}
     void pushBack(const Loan& l);
     bool markReturned(const std::string& loanId);
+    bool contains(const std::string& loanId) const;
+    Loan* find(const std::string& loanId);
+    const Loan* find(const std::string& loanId) const;
+    std::vector<Loan> all() const;
+    void load(const std::vector<Loan>& values);
     void print() const;
     void clear();
 };

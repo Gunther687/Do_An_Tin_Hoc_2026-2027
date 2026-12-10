@@ -1,0 +1,11 @@
+# Visual Studio
+.vs/
+
+# File build
+*.exe
+*.obj
+*.pdb
+*.ilk
+
+# Temporary files
+*.tmp

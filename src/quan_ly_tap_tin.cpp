@@ -355,3 +355,49 @@ bool loadReadersBinary(
     return true;
 }
 
+
+
+// Luu va doc danh sach phieu muon bang file nhi phan.
+bool saveLoansBinary(const std::vector<Loan>& v, const std::string& path)
+{
+    std::ofstream f(path.c_str(), std::ios::binary);
+    if (!f) return false;
+    uint32_t n = static_cast<uint32_t>(v.size());
+    f.write(reinterpret_cast<const char*>(&n), sizeof(n));
+    for (std::size_t i = 0; i < v.size(); ++i)
+    {
+        const Loan& l = v[i];
+        if (!writeString(f, l.loanId) || !writeString(f, l.readerCmnd) ||
+            !writeString(f, l.isbn) || !writeString(f, l.borrowDate) ||
+            !writeString(f, l.dueDate) || !writeString(f, l.returnDate))
+            return false;
+        f.write(reinterpret_cast<const char*>(&l.returned), sizeof(l.returned));
+        f.write(reinterpret_cast<const char*>(&l.fineAmount), sizeof(l.fineAmount));
+        if (!f.good()) return false;
+    }
+    return f.good();
+}
+
+bool loadLoansBinary(std::vector<Loan>& v, const std::string& path)
+{
+    std::ifstream f(path.c_str(), std::ios::binary);
+    if (!f) return false;
+    uint32_t n = 0;
+    f.read(reinterpret_cast<char*>(&n), sizeof(n));
+    if (!f || n > 1000000) return false;
+    std::vector<Loan> temp;
+    for (uint32_t i = 0; i < n; ++i)
+    {
+        Loan l;
+        if (!readString(f, l.loanId) || !readString(f, l.readerCmnd) ||
+            !readString(f, l.isbn) || !readString(f, l.borrowDate) ||
+            !readString(f, l.dueDate) || !readString(f, l.returnDate))
+            return false;
+        f.read(reinterpret_cast<char*>(&l.returned), sizeof(l.returned));
+        f.read(reinterpret_cast<char*>(&l.fineAmount), sizeof(l.fineAmount));
+        if (!f.good()) return false;
+        temp.push_back(l);
+    }
+    v.swap(temp);
+    return true;
+}

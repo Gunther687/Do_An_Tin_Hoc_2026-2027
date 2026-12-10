@@ -32,3 +32,20 @@
 - [ ] Lưu books.txt và readers.txt
 - [ ] Thoát, mở lại và tìm lại sách/độc giả
 - [ ] Commit: `feat: add loan list, transaction array and binary files`
+
+## Tuan 6 - Muon/tra sach
+- [ ] Muon sach hop le: tao phieu, so luong sach giam 1
+- [ ] Tu choi ISBN/CMND khong ton tai va ma phieu bi trung
+- [ ] Tu choi muon khi sach het
+- [ ] Tu choi muon khi doc gia dang muon tu 3 cuon
+- [ ] Tu choi muon them neu doc gia con phieu qua han
+- [ ] Tra sach dung phieu: trang thai cap nhat, so luong sach tang 1
+- [ ] Tra sach qua han: tinh 5.000 VND moi ngay tre
+- [ ] Luu/thoat/mo lai: phieu muon duoc nap lai
+
+## Tuan 7 - Graph va thong ke
+- [ ] BFS goi y sach cung the loai
+- [ ] DFS goi y sach cung the loai
+- [ ] Sach khong co sach cung the loai: hien thong bao rong
+- [ ] Top 10 sach sap xep giam dan theo luot muon
+- [ ] Top 10 doc gia sap xep giam dan theo luot muon

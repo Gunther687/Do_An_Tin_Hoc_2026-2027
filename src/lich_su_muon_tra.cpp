@@ -31,6 +31,59 @@ void LoanList::pushBack(const Loan& l)
     p->next = n;
 }
 
+
+bool LoanList::contains(const std::string& id) const
+{
+    const Node* p = head;
+    while (p != NULL)
+    {
+        if (p->value.loanId == id) return true;
+        p = p->next;
+    }
+    return false;
+}
+
+Loan* LoanList::find(const std::string& id)
+{
+    Node* p = head;
+    while (p != NULL)
+    {
+        if (p->value.loanId == id) return &p->value;
+        p = p->next;
+    }
+    return NULL;
+}
+
+const Loan* LoanList::find(const std::string& id) const
+{
+    const Node* p = head;
+    while (p != NULL)
+    {
+        if (p->value.loanId == id) return &p->value;
+        p = p->next;
+    }
+    return NULL;
+}
+
+std::vector<Loan> LoanList::all() const
+{
+    std::vector<Loan> result;
+    const Node* p = head;
+    while (p != NULL)
+    {
+        result.push_back(p->value);
+        p = p->next;
+    }
+    return result;
+}
+
+void LoanList::load(const std::vector<Loan>& values)
+{
+    clear();
+    for (std::size_t i = 0; i < values.size(); ++i)
+        pushBack(values[i]);
+}
+
 // Danh dau phieu muon da tra
 bool LoanList::markReturned(const std::string& id)
 {

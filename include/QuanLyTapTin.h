@@ -25,4 +25,7 @@ bool loadReadersBinary(
     const std::string& path
 );
 
+bool saveLoansBinary(const std::vector<Loan>& loans, const std::string& path);
+bool loadLoansBinary(std::vector<Loan>& loans, const std::string& path);
+
 #endif
