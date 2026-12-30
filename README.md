@@ -85,6 +85,74 @@ Tự động ghi dữ liệu ra file khi có thay đổi hoặc khi thoát chư�
 
 Hỗ trợ sao lưu (backup) dữ liệu tự động theo ngày.
 
+# 4. Cấu trúc Dữ liệu & Giải thuật (Bắt buộc)
+
+Mỗi thành phần của hệ thống được tối ưu hóa bằng một cấu trúc dữ liệu chuyên biệt:
+
+#
+
+CTDL / Giải thuật
+
+Ứng dụng trong hệ thống
+
+Lý do lựa chọn / Độ phức tạp kỳ vọng
+
+1
+
+Cây AVL (AVL Tree)
+
+Quản lý sách theo Mã ISBN
+
+Tự cân bằng, tìm kiếm/thêm/xóa luôn đạt $O(\log n)$
+
+2
+
+Cây BST
+
+Duyệt & in danh mục sách theo Tên
+
+Duyệt In-order cho ra danh sách đã sắp xếp
+
+3
+
+Bảng băm (Hash Table)
+
+Quản lý độc giả theo CMND
+
+Xử lý va chạm bằng Separate Chaining, tìm kiếm trung bình $O(1)$
+
+4
+
+Danh sách liên kết đơn
+
+Quản lý danh sách Phiếu mượn
+
+Thêm/xóa linh hoạt, không tốn vùng nhớ liên tiếp
+
+5
+
+Danh sách đặc (Mảng động)
+
+Lưu trữ Lịch sử giao dịch
+
+Truy xuất ngẫu nhiên nhanh $O(1)$, dễ dàng duyệt thống kê
+
+6
+
+Đồ thị (Danh sách kề)
+
+Gợi ý sách cùng thể loại
+
+Dùng thuật toán duyệt BFS / DFS tìm các đỉnh liên quan
+
+7
+
+File nhị phân (.dat)
+
+Lưu trữ toàn bộ dữ liệu
+
+Đọc/ghi trực tiếp struct, tốc độ nhanh và tiết kiệm dung lượng
+
 ##  Cấu trúc thư mục
 
 ```text
