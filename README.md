@@ -110,3 +110,4 @@ g++ -std=c++11 -Wall -Iinclude src/*.cpp -o library.exe
 | 9 | Unit test, bảng so sánh, hướng dẫn sử dụng | ⬜ |
 | 10 | Báo cáo, video, slide, nộp | ⬜ |
 
+
