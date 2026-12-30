@@ -86,7 +86,7 @@ Tự động ghi dữ liệu ra file khi có thay đổi hoặc khi thoát chư�
 Hỗ trợ sao lưu (backup) dữ liệu tự động theo ngày.
 
 # Cấu trúc dữ liệu
-
+| Tuần | Checklist |
 | Cấu trúc | Dùng cho |	Độ phức tạp |
 AVL Tree	Sách theo ISBN	Tìm/thêm/xóa O(log n)
 BST	Sách theo tên	Trung bình O(log n)/thao tác, xấu nhất O(n)
