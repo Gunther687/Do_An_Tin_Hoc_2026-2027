@@ -6,3 +6,4 @@ all:
 	$(CXX) $(CXXFLAGS) $(SOURCES) -o $(TARGET)
 clean:
 	rm -f $(TARGET)
+# Do an Tin hoc
