@@ -87,14 +87,25 @@ Hỗ trợ sao lưu (backup) dữ liệu tự động theo ngày.
 
 # Cấu trúc dữ liệu
 
-| Cấu trúc | Dùng cho |	Độ phức tạp |
-|---:|---|
-| AVL Tree |	Sách theo ISBN |	Tìm/thêm/xóa O(log n) |
-BST	Sách theo tên	Trung bình O(log n)/thao tác, xấu nhất O(n)
-Hash Table (separate chaining, 101 ngăn)	Độc giả theo CMND	Trung bình O(1), xấu nhất O(n)
-Danh sách liên kết đơn	Phiếu mượn	Tìm và thêm cuối O(n)
-Mảng động	Lịch sử giao dịch	Truy cập O(1), thêm cuối O(1) khấu hao
-Đồ thị danh sách kề	Gợi ý cùng thể loại	Dựng O(V²), duyệt O(V+E)
+## Cấu trúc dữ liệu
+
+| Cấu trúc | Dùng cho | Độ phức tạp |
+|:---|:---|:---|
+| AVL Tree | Sách theo ISBN | Tìm/thêm/xóa O(log n) |
+| BST | Sách theo tên | Trung bình O(log n), thao tác xấu nhất O(n) |
+| Hash Table (separate chaining, 101 ngăn) | Độc giả theo CMND | Trung bình O(1), xấu nhất O(n) |
+| Danh sách liên kết đơn | Phiếu mượn | Tìm và thêm cuối O(n) |
+| Mảng động | Lịch sử giao dịch | Truy cập O(1), thêm cuối O(1) khấu hao |
+| Đồ thị danh sách kề | Gợi ý cùng thể loại | Dựng O(V²), duyệt O(V+E) |
+
+### Giải thích cấu trúc dữ liệu
+
+1. **AVL Tree:** Quản lý sách theo ISBN, giúp tìm kiếm, thêm và xóa nhanh.
+2. **BST:** Quản lý sách theo tên.
+3. **Hash Table:** Quản lý thông tin độc giả theo số CMND.
+4. **Danh sách liên kết đơn:** Lưu trữ các phiếu mượn sách.
+5. **Mảng động:** Lưu lịch sử giao dịch.
+6. **Đồ thị danh sách kề:** Hỗ trợ gợi ý các sách cùng thể loại.
 
 ##  Cấu trúc thư mục
 
