@@ -90,11 +90,6 @@ g++ -std=c++11 -Wall -Iinclude src/*.cpp -o library.exe
 | 7 | Gợi ý và thống kê |
 | 0 | Lưu và thoát |
 
-## Lỗi đã biết
-
-- Vẫn xóa được sách hoặc độc giả đang có phiếu mượn.
-- Lịch sử giao dịch không được lưu ra file.
-
 ## Tiến độ
 
 | Tuần | Nội dung | Trạng thái |
