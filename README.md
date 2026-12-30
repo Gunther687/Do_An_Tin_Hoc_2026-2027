@@ -13,6 +13,9 @@
 
 **MSSV:** DH52400660
 
+Ứng dụng quản lý thư viện viết bằng **C++11 trở lên**, giao diện console menu.
+
+
 ##  Cấu trúc thư mục
 
 ```text
