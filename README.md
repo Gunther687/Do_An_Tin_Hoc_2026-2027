@@ -88,7 +88,7 @@ Hỗ trợ sao lưu (backup) dữ liệu tự động theo ngày.
 # Cấu trúc dữ liệu
 
 | Cấu trúc | Dùng cho |	Độ phức tạp |
-AVL Tree	Sách theo ISBN	Tìm/thêm/xóa O(log n)
+| AVL Tree |	Sách theo ISBN |	Tìm/thêm/xóa O(log n) |
 BST	Sách theo tên	Trung bình O(log n)/thao tác, xấu nhất O(n)
 Hash Table (separate chaining, 101 ngăn)	Độc giả theo CMND	Trung bình O(1), xấu nhất O(n)
 Danh sách liên kết đơn	Phiếu mượn	Tìm và thêm cuối O(n)
