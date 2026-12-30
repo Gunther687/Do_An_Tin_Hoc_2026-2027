@@ -161,7 +161,7 @@ int main()
     }
 
     std::vector<Loan> loadedLoans;
-    if (loadLoansBinary(loadedLoans, "data/loans.dat"))
+    if (loadLoansBinary(loadedLoans, "data/loans.txt"))
     {
         loans.load(loadedLoans);
     }
@@ -596,7 +596,7 @@ int main()
                 readers.all(),
                 "data/readers.txt"
             );
-            bool d = saveLoansBinary(loans.all(), "data/loans.dat");
+            bool d = saveLoansBinary(loans.all(), "data/loans.txt");
 
             if (a && b && d)
             {
