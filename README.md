@@ -85,7 +85,15 @@ Tự động ghi dữ liệu ra file khi có thay đổi hoặc khi thoát chư�
 
 Hỗ trợ sao lưu (backup) dữ liệu tự động theo ngày.
 
+# Cấu trúc dữ liệu
 
+| Cấu trúc | Dùng cho |	Độ phức tạp |
+AVL Tree	Sách theo ISBN	Tìm/thêm/xóa O(log n)
+BST	Sách theo tên	Trung bình O(log n)/thao tác, xấu nhất O(n)
+Hash Table (separate chaining, 101 ngăn)	Độc giả theo CMND	Trung bình O(1), xấu nhất O(n)
+Danh sách liên kết đơn	Phiếu mượn	Tìm và thêm cuối O(n)
+Mảng động	Lịch sử giao dịch	Truy cập O(1), thêm cuối O(1) khấu hao
+Đồ thị danh sách kề	Gợi ý cùng thể loại	Dựng O(V²), duyệt O(V+E)
 
 ##  Cấu trúc thư mục
 
