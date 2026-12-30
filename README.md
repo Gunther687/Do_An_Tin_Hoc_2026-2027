@@ -123,7 +123,7 @@ Hỗ trợ sao lưu (backup) dữ liệu tự động theo ngày.
 5. **Mảng động:** Lưu lịch sử giao dịch.
 6. **Đồ thị danh sách kề:** Hỗ trợ gợi ý các sách cùng thể loại.
 
-## 9. Lộ trình thực hiện (10 Tuần)
+# 4. Lộ trình thực hiện (10 Tuần)
 
 | Giai đoạn | Tuần | Nội dung công việc |
 |:---|:---:|:---|
@@ -132,6 +132,8 @@ Hỗ trợ sao lưu (backup) dữ liệu tự động theo ngày.
 | **3. Hoàn thiện chức năng** | 6 - 7 | Nghiệp vụ Mượn/Trả, tính tiền phạt, kiểm tra ràng buộc. Cài đặt Đồ thị (BFS/DFS) gợi ý sách & thống kê Top 10. |
 | **4. CTDL mới & Tối ưu** | 8 - 9 | Cài đặt & tích hợp CTDL tự tìm hiểu (Trie...). Chạy Unit test, đo hiệu năng (AVL vs BST, Hash vs tuần tự, Trie vs tìm thường), viết tài liệu. |
 | **5. Báo cáo & Bảo vệ** | 10 | Hoàn thiện báo cáo , quay video demo , làm slide , đóng gói và nộp bài. |
+
+#
 
 | Tuần | Checklist |
 |---:|---|
