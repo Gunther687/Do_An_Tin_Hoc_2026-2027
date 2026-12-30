@@ -13,11 +13,11 @@
 
 **MSSV:** DH52400660
 
-## 1. Giới thiệu & Mục tiêu đồ án
+# 1. Giới thiệu & Mục tiêu đồ án
 
 Dự án Quản lý Thư viện được xây dựng hoàn toàn bằng ngôn ngữ C++ (chuẩn C++11 trở lên) nhằm giải quyết bài toán quản lý sách, độc giả, và nghiệp vụ mượn/trả tại thư viện. Đặc biệt, hệ thống không sử dụng bất kỳ hệ quản trị CSDL nào (MySQL, SQL Server, SQLite,...), mà hoàn toàn tự cài đặt các Cấu trúc Dữ liệu & Giải thuật (CTDL & GT) từ đầu kết hợp với lưu trữ File nhị phân và File văn bản.
 
-# Mục tiêu đạt được:
+## Mục tiêu đạt được:
 
 Vận dụng thành thạo các CTDL & GT đã học vào bài toán thực tế.
 
