@@ -13,6 +13,24 @@
 
 **MSSV:** DH52400660
 
+##  Cấu trúc thư mục
+
+```text
+QuanLyThuVien/
+├── include/       # Header files (.h)
+├── src/           # Source files (.cpp)
+├── data/          # File .dat, log .txt, CSV và sao lưu
+│   ├── nhatky/
+│   └── saoluu/
+├── docs/          # SRS, Design, sơ đồ và tài liệu thiết kế
+├── tests/         # Unit tests và test cases
+├── .vscode/       # Cấu hình VS Code
+├── Makefile
+├── build.bat
+├── .gitignore
+└── README.md
+```
+
 # 1. Giới thiệu & Mục tiêu đồ án
 
 Dự án Quản lý Thư viện được xây dựng hoàn toàn bằng ngôn ngữ C++ (chuẩn C++11 trở lên) nhằm giải quyết bài toán quản lý sách, độc giả, và nghiệp vụ mượn/trả tại thư viện. Đặc biệt, hệ thống không sử dụng bất kỳ hệ quản trị CSDL nào (MySQL, SQL Server, SQLite,...), mà hoàn toàn tự cài đặt các Cấu trúc Dữ liệu & Giải thuật (CTDL & GT) từ đầu kết hợp với lưu trữ File nhị phân và File văn bản.
@@ -105,23 +123,15 @@ Hỗ trợ sao lưu (backup) dữ liệu tự động theo ngày.
 5. **Mảng động:** Lưu lịch sử giao dịch.
 6. **Đồ thị danh sách kề:** Hỗ trợ gợi ý các sách cùng thể loại.
 
-##  Cấu trúc thư mục
+## 9. Lộ trình thực hiện (10 Tuần)
 
-```text
-QuanLyThuVien/
-├── include/       # Header files (.h)
-├── src/           # Source files (.cpp)
-├── data/          # File .dat, log .txt, CSV và sao lưu
-│   ├── nhatky/
-│   └── saoluu/
-├── docs/          # SRS, Design, sơ đồ và tài liệu thiết kế
-├── tests/         # Unit tests và test cases
-├── .vscode/       # Cấu hình VS Code
-├── Makefile
-├── build.bat
-├── .gitignore
-└── README.md
-```
+| Giai đoạn | Tuần | Nội dung công việc |
+|:---|:---:|:---|
+| **1. Phân tích & Thiết kế** | 1 - 2 | Tạo Git repo, viết `SRS.pdf`, thiết kế CTDL, vẽ sơ đồ lớp/module (`Design.pdf`), định nghĩa các `struct`. |
+| **2. Cài đặt CTDL cơ bản** | 3 - 5 | Cài đặt AVL, BST (Sách), Hash Table (Độc giả), Linked List (Phiếu mượn), Dynamic Array (Lịch sử), File I/O nhị phân. |
+| **3. Hoàn thiện chức năng** | 6 - 7 | Nghiệp vụ Mượn/Trả, tính tiền phạt, kiểm tra ràng buộc. Cài đặt Đồ thị (BFS/DFS) gợi ý sách & thống kê Top 10. |
+| **4. CTDL mới & Tối ưu** | 8 - 9 | Cài đặt & tích hợp CTDL tự tìm hiểu (Trie...). Chạy Unit test, đo hiệu năng (AVL vs BST, Hash vs tuần tự, Trie vs tìm thường), viết tài liệu. |
+| **5. Báo cáo & Bảo vệ** | 10 | Hoàn thiện báo cáo , quay video demo , làm slide , đóng gói và nộp bài. |
 
 | Tuần | Checklist |
 |---:|---|
