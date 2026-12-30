@@ -87,8 +87,6 @@ Hỗ trợ sao lưu (backup) dữ liệu tự động theo ngày.
 
 # Cấu trúc dữ liệu
 
-## Cấu trúc dữ liệu
-
 | Cấu trúc | Dùng cho | Độ phức tạp |
 |:---|:---|:---|
 | AVL Tree | Sách theo ISBN | Tìm/thêm/xóa O(log n) |
