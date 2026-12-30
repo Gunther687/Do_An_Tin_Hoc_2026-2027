@@ -29,7 +29,61 @@ Làm chủ kỹ thuật đọc/ghi dữ liệu trên file nhị phân (.dat) và
 
 Thực hành làm việc nhóm, quản lý tiến độ và mã nguồn bằng Git/GitHub.
 
+# 2. Các chức năng chính
 
+3.1. Quản lý Sách
+
+Thêm / xóa / sửa thông tin sách: ISBN, Tên sách, Tác giả, Thể loại, Năm XB, Số lượng.
+
+Tìm kiếm chính xác theo Mã ISBN.
+
+In toàn bộ danh mục sách được sắp xếp theo ISBN hoặc theo Tên.
+
+Tìm kiếm sách theo tiền tố tên (Autocomplete).
+
+Import / Export danh mục sách ra file văn bản (.txt).
+
+3.2. Quản lý Độc giả
+
+Thêm / xóa / sửa thông tin độc giả: CMND/CCCD, Họ tên, Email, SĐT, Loại thẻ.
+
+Tìm kiếm nhanh độc giả theo số CMND/CCCD.
+
+Thống kê số lượng độc giả theo từng loại thẻ.
+
+3.3. Nghiệp vụ Mượn – Trả sách
+
+Lập phiếu mượn: Mã phiếu, CMND, ISBN, Ngày mượn, Ngày hẹn trả.
+
+Xử lý trả sách, cập nhật trạng thái phiếu và tự động tính tiền phạt quá hạn.
+
+Kiểm tra chặt chẽ các ràng buộc: độc giả đang có sách quá hạn, mượn vượt số lượng cho phép, hoặc sách đã hết trong kho.
+
+3.4. Thống kê – Báo cáo
+
+Đếm lượt mượn theo tháng, theo thể loại và theo độc giả.
+
+Liệt kê Top 10 sách được mượn nhiều nhất.
+
+Liệt kê Top 10 độc giả mượn nhiều nhất.
+
+Xuất báo cáo thống kê ra file văn bản (.txt / .csv).
+
+3.5. Gợi ý & Tìm kiếm nâng cao
+
+Gợi ý các đầu sách cùng thể loại dựa trên đồ thị.
+
+Tìm kiếm sách nhanh theo tiền tố tên (Trie Autocomplete).
+
+Gợi ý sách liên quan dựa trên lịch sử mượn của độc giả.
+
+3.6. Lưu trữ & Sao lưu (Storage)
+
+Tự động đọc toàn bộ dữ liệu từ file .dat khi khởi động chương trình.
+
+Tự động ghi dữ liệu ra file khi có thay đổi hoặc khi thoát chương trình.
+
+Hỗ trợ sao lưu (backup) dữ liệu tự động theo ngày.
 
 ##  Cấu trúc thư mục
 
