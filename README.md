@@ -13,7 +13,7 @@
 
 **MSSV:** DH52400660
 
-## 2. Cấu trúc thư mục
+##  Cấu trúc thư mục
 
 ```text
 QuanLyThuVien/
