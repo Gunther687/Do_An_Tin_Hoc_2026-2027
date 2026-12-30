@@ -13,7 +13,22 @@
 
 **MSSV:** DH52400660
 
-Ứng dụng quản lý thư viện viết bằng **C++11 trở lên**, giao diện console menu.
+## 1. Giới thiệu & Mục tiêu đồ án
+
+Dự án Quản lý Thư viện được xây dựng hoàn toàn bằng ngôn ngữ C++ (chuẩn C++11 trở lên) nhằm giải quyết bài toán quản lý sách, độc giả, và nghiệp vụ mượn/trả tại thư viện. Đặc biệt, hệ thống không sử dụng bất kỳ hệ quản trị CSDL nào (MySQL, SQL Server, SQLite,...), mà hoàn toàn tự cài đặt các Cấu trúc Dữ liệu & Giải thuật (CTDL & GT) từ đầu kết hợp với lưu trữ File nhị phân và File văn bản.
+
+# Mục tiêu đạt được:
+
+Vận dụng thành thạo các CTDL & GT đã học vào bài toán thực tế.
+
+Tự nghiên cứu và hiện thực từ đầu (from scratch) một CTDL/GT mới ngoài chương trình.
+
+Rèn luyện kỹ năng phân tích, thiết kế, cài đặt đa file (.h/.cpp), kiểm thử và viết tài liệu.
+
+Làm chủ kỹ thuật đọc/ghi dữ liệu trên file nhị phân (.dat) và văn bản (.txt).
+
+Thực hành làm việc nhóm, quản lý tiến độ và mã nguồn bằng Git/GitHub.
+
 
 
 ##  Cấu trúc thư mục
